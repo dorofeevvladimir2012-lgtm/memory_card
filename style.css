@@ -1,0 +1,29 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body{
+    min-height: 100vh;
+    background-color: blanchedalmond;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.app{
+    width: 100%;
+    max-width: 720px;
+}
+header{
+    text-align: center;
+    margin-bottom: 20px ;
+}
+.board-container{
+    background-color: aquamarine;
+
+}
+.controls{
+    display: flex;
+    justify-content: center;
+
+}
