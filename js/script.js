@@ -11,7 +11,7 @@ function createBoard(){
     board.innerHTML = ''
 
     cards.forEach(function(image){
-        const card = createElement('div')
+        const card = document.createElement('div')
         card.classList.add('card')
         card.innerHTML = `<img src="./img/${image}" alt="./img/${image}">`
 
