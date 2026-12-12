@@ -40,5 +40,31 @@ function flipCard(card){
         firstCard = card
     } else{
         secondCard = card
+        checkCards()
     }
+}
+
+function checkCards(){
+    lockBoard = true
+
+    if(firstCard.dataset.name === secondCard.dataset.name){
+        firstCard.classList.add('matched')
+        secondCard.classList.add('matched')
+
+        resetCards()
+    }else{
+        setTimeout(function(){
+            firstCard.classList.remove('open')
+            secondCard.classList.remove('open')
+
+            resetCards()
+        }, 1000)
+    }
+}
+
+function resetCards(){
+    firstCard = null
+    secondCard = null
+    lockBoard = false 
+
 }
