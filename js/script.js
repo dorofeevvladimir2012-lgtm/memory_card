@@ -1,11 +1,15 @@
 const board = document.querySelector('.board')
 
 const images = [
-    'img-1', 'img-2', 'img-3', 'img-4', 'img-5',
-    'img-6', 'img-7', 'img-8', 'img-9', 'img-10',
-    'img-11', 'img-12', 'img-13', 'img-14', 'img-15']
+    'img-1.jpg', 'img-2.jpg', 'img-3.jpg', 'img-4.jpg', 'img-5.jpg',
+    'img-6.jpg', 'img-7.jpg', 'img-8.jpg', 'img-9.jpg', 'img-10.jpg',
+    'img-11.jpg', 'img-12.jpg', 'img-13.jpg', 'img-14.jpg', 'img-15.jpg']
 
 let cards = images.concat(images)
+let firstCard = null
+let secondCard = null
+ 
+let lockBoard = false
 
 function createBoard(){
     board.innerHTML = ''
@@ -13,11 +17,28 @@ function createBoard(){
     cards.forEach(function(image){
         const card = document.createElement('div')
         card.classList.add('card')
-        card.innerHTML = `<img src="./img/${image}" alt="./img/${image}">`
+        card.innerHTML = `<img src="./cards/${image}" alt="./img/${image}">`
 
         card.dataset.name=image
+
+        card.addEventListener('click', function(){
+            flipCard(card)
+        })
         board.append(card)
     })
 
 }
 createBoard()
+
+function flipCard(card){
+    if(lockBoard || card.classList.contains('open') || 
+       card.classList.contains('matched')){
+           return
+       }
+    card.classList.add('open')
+    if(firstCard  === null){
+        firstCard = card
+    } else{
+        secondCard = card
+    }
+}

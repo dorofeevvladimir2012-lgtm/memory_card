@@ -102,3 +102,11 @@ header {
   display: none;
   object-fit: cover;
 }
+.card.open img, 
+.card.matched img{
+  display: block
+}
+
+.card.matched{
+  cursor:default
+}
