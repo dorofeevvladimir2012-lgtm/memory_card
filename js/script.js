@@ -1,15 +1,19 @@
 const board = document.querySelector('.board')
-
+const scoreElement = document.querySelector('.score')
+const newGameBtn = document.querySelector('.new-game')
 const images = [
     'img-1.jpg', 'img-2.jpg', 'img-3.jpg', 'img-4.jpg', 'img-5.jpg',
     'img-6.jpg', 'img-7.jpg', 'img-8.jpg', 'img-9.jpg', 'img-10.jpg',
     'img-11.jpg', 'img-12.jpg', 'img-13.jpg', 'img-14.jpg', 'img-15.jpg']
 
 let cards = images.concat(images)
+cards.sort(()=> Math.random()-0.5)
 let firstCard = null
 let secondCard = null
  
 let lockBoard = false
+
+let score = 0
 
 function createBoard(){
     board.innerHTML = ''
@@ -28,7 +32,6 @@ function createBoard(){
     })
 
 }
-createBoard()
 
 function flipCard(card){
     if(lockBoard || card.classList.contains('open') || 
@@ -51,6 +54,8 @@ function checkCards(){
         firstCard.classList.add('matched')
         secondCard.classList.add('matched')
 
+        score++
+        scoreElement.innerHTML = score
         resetCards()
     }else{
         setTimeout(function(){
@@ -68,3 +73,17 @@ function resetCards(){
     lockBoard = false 
 
 }
+
+function newGame(){
+    score = 0
+    firstCard = null
+    secondCard = null
+    lockBoard = false
+    scoreElement.innerHTML = 0
+
+    createBoard()
+}
+
+newGameBtn.addEventListener('click', newGame)
+
+newGame()
