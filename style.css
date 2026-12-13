@@ -110,3 +110,14 @@ header {
 .card.matched{
   cursor:default
 }
+
+@media (max-width: 600px){
+  .board{
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+
+  .board-container {
+    padding: 15px;
+  }
+}
