@@ -1,6 +1,29 @@
 const board = document.querySelector('.board')
 const scoreElement = document.querySelector('.score')
 const newGameBtn = document.querySelector('.new-game')
+const time = document.querySelector('.time')
+
+let seconds = 0
+let interval
+
+function startTimer(){
+    interval = setInterval(()=>{
+        seconds++
+
+        let hours = Math.floor(seconds/3600)
+        let minutes = Math.floor((seconds%3600)/60)
+        let sec = seconds%60
+
+        time.textContent = 
+                `${String(hours).padStart(2, '0')}:` +
+                `${String(minutes).padStart(2, '0')}:` + 
+                `${String(sec).padStart(2, '0')}`
+
+    }, 1000)
+}
+
+startTimer()
+
 const images = [
     'img-1.jpg', 'img-2.jpg', 'img-3.jpg', 'img-4.jpg', 'img-5.jpg',
     'img-6.jpg', 'img-7.jpg', 'img-8.jpg', 'img-9.jpg', 'img-10.jpg',
@@ -84,6 +107,13 @@ function newGame(){
     createBoard()
 }
 
-newGameBtn.addEventListener('click', newGame)
+newGameBtn.addEventListener('click', function(){
+    newGame()
+    clearInterval(interval)
+    seconds = 0
+    time.textContent = '00:00:00'
+    
+    startTimer()
+})
 
 newGame()
