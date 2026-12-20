@@ -83,19 +83,22 @@ header {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 12px;
+  perspective: 400px;
 }
 
 .card{
   aspect-ratio: 1 / 1;
   border-radius: 12px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   cursor: pointer;
-  overflow: hidden;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  perspective: 1000px;
 }
-
+.card-inner{
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
 .card img{
   width: 100%;
   height: 100%;
@@ -106,11 +109,35 @@ header {
 .card.matched img{
   display: block
 }
-
+.card.open .card-inner,
+.card.matched .card-inner{
+  transform: rotateY(180deg);
+}
 .card.matched{
   cursor:default
 }
-
+.card-front, .card-back{
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  backface-visibility: hidden;
+}
+.card-front{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+.card-back{
+  transform: rotateY(180deg);
+  overflow: hidden;
+}
+.card-back img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 @media (max-width: 600px){
   .board{
     grid-template-columns: repeat(5, 1fr);

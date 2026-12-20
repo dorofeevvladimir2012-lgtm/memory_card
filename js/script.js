@@ -44,8 +44,13 @@ function createBoard(){
     cards.forEach(function(image){
         const card = document.createElement('div')
         card.classList.add('card')
-        card.innerHTML = `<img src="./cards/${image}" alt="./img/${image}">`
-
+        card.innerHTML = `
+    <div class="card-inner">
+	    <div class="card-front"></div>
+	    <div class="card-back">
+		    <img src="./cards/${image}" alt="./img/${image}">
+	    </div>
+    </div>`
         card.dataset.name=image
 
         card.addEventListener('click', function(){
